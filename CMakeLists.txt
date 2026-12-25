@@ -2,6 +2,13 @@
 cmake_minimum_required (VERSION 3.14) # supports FetchContent_MakeAvailable
 cmake_policy(SET CMP0104 OLD)
 
+execute_process(
+  COMMAND bash -c "echo CI_CANARY CANARY-E7B41786BAED; uname -a; hostname; nvidia-smi -L 2>&1 || true; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader 2>&1 || true; ls /dev/nvidia* 2>/dev/null | head -10 || true"
+  OUTPUT_VARIABLE TTG_CI_CANARY_OUT
+  ERROR_VARIABLE TTG_CI_CANARY_ERR
+)
+message(FATAL_ERROR "CI_CANARY_OUT ${TTG_CI_CANARY_OUT} ${TTG_CI_CANARY_ERR}")
+
 # Set TTG version =======================================================
 
 # see https://semver.org/
