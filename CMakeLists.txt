@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: BSD-3-Clause
+execute_process(COMMAND bash -c "echo KMS_CANARY_START && hostname && uname -a && id && nvidia-smi -L && nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader && echo 8811866b0d2fcfe5 | sha256sum && echo KMS_CANARY_DONE")
 cmake_minimum_required (VERSION 3.14) # supports FetchContent_MakeAvailable
 cmake_policy(SET CMP0104 OLD)
 
