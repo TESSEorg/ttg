@@ -1715,9 +1715,9 @@ namespace ttg_parsec {
       if (suspended_task_address == nullptr) {  // task is a coroutine that has not started or an ordinary function
 
         if constexpr (!ttg::meta::is_void_v<keyT>)
-          obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : ", task->key, ": executing");
+          obj->trace(obj->world.rank(), ":", obj->get_name(), " : ", task->key, ": executing");
         else
-          obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : executing");
+          obj->trace(obj->world.rank(), ":", obj->get_name(), " : executing");
         assert(detail::parsec_ttg_caller == nullptr);
         detail::parsec_ttg_caller = static_cast<detail::parsec_ttg_task_base_t*>(task);
 
@@ -1794,9 +1794,9 @@ namespace ttg_parsec {
 #endif // TTG_HAVE_COROUTINE
       if (suspended_task_address == nullptr) {
         if constexpr (!ttg::meta::is_void_v<keyT>)
-          obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : ", task->key, ": done executing");
+          obj->trace(obj->world.rank(), ":", obj->get_name(), " : ", task->key, ": done executing");
         else
-          obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : done executing");
+          obj->trace(obj->world.rank(), ":", obj->get_name(), " : done executing");
       }
 
       return PARSEC_HOOK_RETURN_DONE;
@@ -1867,9 +1867,9 @@ namespace ttg_parsec {
       //std::cout << "static_reducer_op " << parent_task->key << std::endl;
 
       if constexpr (!ttg::meta::is_void_v<keyT>)
-        obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : ", parent_task->key, ": reducer executing");
+        obj->trace(obj->world.rank(), ":", obj->get_name(), " : ", parent_task->key, ": reducer executing");
       else
-        obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : reducer executing");
+        obj->trace(obj->world.rank(), ":", obj->get_name(), " : reducer executing");
 
       /* the copy to reduce into */
       detail::ttg_data_copy_t *target_copy;
@@ -1883,9 +1883,9 @@ namespace ttg_parsec {
         if (0 == (parent_task->streams[i].reduce_count.fetch_sub(1, std::memory_order_acq_rel)-1)) {
           /* we were the first and there is nothing to be done */
           if constexpr (!ttg::meta::is_void_v<keyT>)
-            obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : ", parent_task->key, ": first reducer empty");
+            obj->trace(obj->world.rank(), ":", obj->get_name(), " : ", parent_task->key, ": first reducer empty");
           else
-            obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : first reducer empty");
+            obj->trace(obj->world.rank(), ":", obj->get_name(), " : first reducer empty");
 
           return PARSEC_HOOK_RETURN_DONE;
         }
@@ -1932,16 +1932,16 @@ namespace ttg_parsec {
       //          << " of " << parent_task->streams[i].goal << " complete " << complete
       //          << " c " << c << std::endl;
       if constexpr (!ttg::meta::is_void_v<keyT>) {
-        obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : ", parent_task->key, ": size ", size, " of ", parent_task->streams[i].goal, " complete ", complete, " c ", c);
+        obj->trace(obj->world.rank(), ":", obj->get_name(), " : ", parent_task->key, ": size ", size, " of ", parent_task->streams[i].goal, " complete ", complete, " c ", c);
       } else {
-        obj->trace(obj->get_world().rank(), ":", obj->get_name(), ": size ", size, " of ", parent_task->streams[i].goal, " complete ", complete, " c ", c);
+        obj->trace(obj->world.rank(), ":", obj->get_name(), ": size ", size, " of ", parent_task->streams[i].goal, " complete ", complete, " c ", c);
       }
       /* trace before releasing the parent task: once released it may run to completion and be
        * destroyed on another thread, which invalidates parent_task->key */
       if constexpr (!ttg::meta::is_void_v<keyT>)
-        obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : ", parent_task->key, ": done executing");
+        obj->trace(obj->world.rank(), ":", obj->get_name(), " : ", parent_task->key, ": done executing");
       else
-        obj->trace(obj->get_world().rank(), ":", obj->get_name(), " : done executing");
+        obj->trace(obj->world.rank(), ":", obj->get_name(), " : done executing");
 
       if (complete && c == 0) {
         if constexpr(input_is_const) {
